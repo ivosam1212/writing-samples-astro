@@ -1,0 +1,284 @@
+---
+export interface Props {
+  title: string;
+  currentPage?: string;
+}
+
+const { title, currentPage } = Astro.props;
+
+const nav = [
+  { href: '/', label: 'About Me' },
+  { href: '/sample-1', label: 'Sample 1: Method Reference' },
+  { href: '/sample-2', label: 'Sample 2: Concepts' },
+  { href: '/sample-3', label: 'Sample 3: Instructions' },
+  { href: '/live-docs-product', label: 'Live Docs — Product' },
+  { href: '/live-docs-sdk', label: 'Live Docs — SDK' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — Ivo Sam Writing Samples</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <p class="sidebar-brand">Ivo Sam</p>
+          <p class="sidebar-sub">Writing Samples</p>
+        </div>
+        <nav>
+          <ul>
+            {nav.map(({ href, label }) => (
+              <li>
+                <a href={href} class={Astro.url.pathname === href || (href !== '/' && Astro.url.pathname.startsWith(href)) ? 'active' : ''}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <article class="prose">
+          <slot />
+        </article>
+      </main>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sidebar-w: 260px;
+    --accent: #0f62fe;
+    --accent-light: #e8f0fe;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --border: #e2e2e2;
+    --bg: #ffffff;
+    --sidebar-bg: #f7f8fa;
+    --code-bg: #f4f4f5;
+    --radius: 6px;
+    --font: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  html { font-family: var(--font); color: var(--text); background: var(--bg); }
+  body { min-height: 100vh; }
+
+  .shell {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 2rem 0;
+  }
+
+  .sidebar-header {
+    padding: 0 1.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+
+  .sidebar-brand {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .sidebar-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .sidebar nav ul {
+    list-style: none;
+    padding: 0 0.75rem;
+  }
+
+  .sidebar nav ul li {
+    margin-bottom: 2px;
+  }
+
+  .sidebar nav ul li a {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .sidebar nav ul li a:hover {
+    background: var(--border);
+    color: var(--text);
+  }
+
+  .sidebar nav ul li a.active {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Content */
+  .content {
+    flex: 1;
+    min-width: 0;
+    padding: 3rem 4rem;
+    max-width: 860px;
+  }
+
+  /* Prose */
+  .prose h1 {
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .prose h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .prose h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .prose p {
+    line-height: 1.75;
+    margin-bottom: 1rem;
+    color: #2a2a2a;
+    font-size: 0.9375rem;
+  }
+
+  .prose ul, .prose ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .prose li {
+    line-height: 1.75;
+    margin-bottom: 0.25rem;
+    font-size: 0.9375rem;
+    color: #2a2a2a;
+  }
+
+  .prose a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+
+  .prose a:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .prose code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--code-bg);
+    padding: 0.15em 0.35em;
+    border-radius: 3px;
+    color: #d63369;
+  }
+
+  .prose pre {
+    background: #1e1e2e;
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .prose pre code {
+    background: transparent;
+    color: #cdd6f4;
+    padding: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.875rem;
+  }
+
+  .prose th {
+    background: var(--sidebar-bg);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .prose td {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+    color: #2a2a2a;
+  }
+
+  .prose tr:nth-child(even) td {
+    background: #fafafa;
+  }
+
+  .prose strong { font-weight: 600; }
+  .prose em { font-style: italic; }
+
+  .prose blockquote, .prose :where(p > strong:first-child:last-child) {
+    /* for "Note:" paragraphs */
+  }
+
+  /* Note callouts — Writerside used **Note:** bold */
+  .prose p:has(> strong:first-child) {
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    padding: 0.6rem 1rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 768px) {
+    .shell { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; }
+    .content { padding: 1.5rem; }
+  }
+</style>
